@@ -75,9 +75,10 @@ nav.bnav button.active{color:var(--p);background:var(--pl)} nav.bnav span{font-s
 </header>
 
 <div class="wrap">
+  <div id="errBox" class="card" style="display:none;background:#fee2e2;border-color:#dc2626;color:#991b1b;font-size:12px"></div>
   <div id="envWarn" class="card" style="display:none;background:#fef3c7;border-color:#f59e0b;font-size:12px;color:#92400e">
     <div class="btw">
-      <span>⚠️ போன் File-ல் திறந்துள்ளீர்கள். நிரந்தர Save & Camera Scan-க்கு <b>https://</b> (Netlify / GitHub Pages) வழியாக Chrome-ல் திறக்கவும்.</span>
+      <span>⚠️ போன் File-ல் திறந்துள்ளீர்கள். https:// வழியாக Chrome-ல் திறக்கவும்.</span>
       <button class="btn bsm bg" onclick="this.closest('#envWarn').style.display='none'">✕</button>
     </div>
   </div>
@@ -193,9 +194,6 @@ nav.bnav button.active{color:var(--p);background:var(--pl)} nav.bnav span{font-s
       </div>
       <label class="btn bg blk" style="margin:0;text-align:center">⬆️ Restore Backup (.json)<input type="file" accept=".json,application/json" style="display:none" onchange="importBackup(event)"/></label>
     </div>
-    <div class="card" style="font-size:12px;color:var(--m)">
-      <strong>Chrome App குறிப்பு:</strong> இந்தக் கோப்பை <b>https://app.netlify.com/drop</b> அல்லது <b>GitHub Pages</b>-ல் Upload செய்து Chrome-ல் திறந்தால் <b>Install App</b> & <b>Offline Mode</b> கிடைக்கும்.
-    </div>
   </section>
 </div>
 
@@ -290,18 +288,13 @@ nav.bnav button.active{color:var(--p);background:var(--pl)} nav.bnav span{font-s
 <canvas id="pdfCanvas" style="display:none"></canvas>
 <div id="toast" class="toast"></div>
 
+<script>
+function showErr(m){var b=document.getElementById('errBox');if(b){b.style.display='block';b.textContent='⚠️ '+m;}}
+window.addEventListener('error',function(e){showErr((e.message||'Script error')+(e.lineno?' (Line '+e.lineno+')':''));});
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js"></script>
-<script>
-const memStore={};
-let storageOk=true;
-function lsGet(k){try{return localStorage.getItem(k);}catch(e){storageOk=false;return(k in memStore)?memStore[k]:null;}}
-function lsSet(k,v){memStore[k]=v;try{localStorage.setItem(k,v);}catch(e){storageOk=false;}}
-function lsJson(k,def){try{const r=lsGet(k);if(!r)return def;const p=JSON.parse(r);return p??def;}catch(e){return def;}}
-
-if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost' || location.hostname==='127.0.0.1')){
-  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-}
-
-let deferre
+<script src="./app.js" onerror="showErr('app.js கோப்பு கிடைக்கவில்லை அல்லது load ஆகவில்லை!')"></script>
+</body>
+</html>
