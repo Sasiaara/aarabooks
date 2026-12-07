@@ -1,7 +1,8 @@
-const CACHE_NAME = 'aara-books-v4';
+const CACHE_NAME = 'aara-books-v5';
 const ASSETS = [
   './',
   './index.html',
+  './app.js',
   './manifest.json',
   'https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js',
   'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js',
@@ -33,7 +34,6 @@ self.addEventListener('fetch', (e) => {
 
   const isLocal = url.origin === self.location.origin;
 
-  // Network-First for local app files (auto-updates when online, works offline too)
   if (isLocal) {
     e.respondWith(
       fetch(e.request)
@@ -49,7 +49,6 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // Cache-First for CDN libraries
   e.respondWith(
     caches.match(e.request).then((cached) => {
       if (cached) return cached;
