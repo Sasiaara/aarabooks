@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"/>
+<meta name="theme-color" content="#1e3a8a"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<title>ஆரா புத்தகங்கள் - Aara Books</title>
+<link rel="manifest" href="./manifest.json"/>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231e3a8a'/%3E%3Cpath d='M25 28c0-3 3-5 6-5h17v50H31c-3 0-6 2-6 5V28zm50 0c0-3-3-5-6-5H52v50h17c3 0 6 2 6 5V28z' fill='%23fff'/%3E%3C/svg%3E"/>
+<style>
+:root{--p:#1e3a8a;--pl:#eff6ff;--a:#059669;--d:#dc2626;--w:#d97706;--bg:#f1f5f9;--c:#fff;--t:#0f172a;--m:#64748b;--b:#e2e8f0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Tamil",sans-serif;background:var(--bg);color:var(--t);padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+header{background:var(--p);color:#fff;padding:11px 14px;position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:8px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+header h1{margin:0;font-size:16px;line-height:1.25} header small{font-size:11px;opacity:.85;display:block}
+.badge{font-size:11px;padding:4px 8px;border-radius:12px;background:rgba(255,255,255,.2);white-space:nowrap}
+.wrap{padding:11px;max-width:600px;margin:auto}
+.tab{display:none}.tab.active{display:block}
+.card{background:var(--c);border-radius:12px;padding:13px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.06);border:1px solid var(--b)}
+.row{display:flex;gap:8px;align-items:center}.btw{display:flex;justify-content:space-between;align-items:center;gap:8px}
+input,select{width:100%;padding:10px 11px;border:1px solid var(--b);border-radius:8px;font-size:16px;font-family:inherit;background:#fff;color:var(--t)}
+label{display:block;font-size:12px;color:var(--m);margin:8px 0 4px;font-weight:600}
+.btn{border:none;border-radius:9px;padding:10px 13px;font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;font-family:inherit;text-decoration:none}
+.btn:active{transform:scale(.98)}
+.bp{background:var(--p);color:#fff}.ba{background:var(--a);color:#fff}.bd{background:var(--d);color:#fff}.bw{background:var(--w);color:#fff}
+.bo{background:#fff;color:var(--p);border:1.5px solid var(--p)}.bg{background:#e2e8f0;color:var(--t)}
+.blk{width:100%}.bsm{padding:6px 9px;font-size:12px;border-radius:6px}
+.ci{border-bottom:1px dashed var(--b);padding:9px 0}.ci:last-child{border-bottom:none}
+.qb{display:flex;align-items:center;gap:5px}
+.qbtn{width:32px;height:32px;border-radius:7px;border:1px solid var(--b);background:var(--pl);color:var(--p);font-weight:700;font-size:16px;display:inline-flex;align-items:center;justify-content:center}
+.qnum{min-width:26px;text-align:center;font-weight:700;padding:4px;border-radius:6px;background:#f8fafc;border:1px solid var(--b);font-size:14px}
+.sum{display:flex;justify-content:space-between;margin:5px 0;font-size:14px}
+.gt{font-size:19px;font-weight:800;color:var(--p);border-top:2px solid var(--b);padding-top:8px;margin-top:8px}
+nav.bnav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--b);display:flex;z-index:30;height:calc(62px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom)}
+nav.bnav button{flex:1;border:none;background:none;color:var(--m);font-size:10.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-family:inherit;padding:0}
+nav.bnav button.active{color:var(--p);background:var(--pl)} nav.bnav span{font-size:18px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:50;align-items:center;justify-content:center;padding:12px}
+.modal.open{display:flex}
+.mb{background:#fff;border-radius:14px;width:100%;max-width:460px;max-height:90dvh;overflow-y:auto;padding:15px}
+#reader{width:100%;border-radius:10px;overflow:hidden;background:#000;min-height:220px}
+.sres{max-height:200px;overflow-y:auto;border:1px solid var(--b);border-radius:8px;margin-top:6px;background:#fff}
+.srow{padding:10px 12px;border-bottom:1px solid var(--b);display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.srow:active{background:var(--pl)}
+.qrb{text-align:center;padding:11px;background:#fff;border:1px solid var(--b);border-radius:10px;margin-top:10px}
+#upiQrPreview{display:inline-block;padding:8px;background:#fff}
+.pill{font-size:11px;padding:2px 8px;border-radius:10px;background:var(--pl);color:var(--p);font-weight:600}
+.pill-warn{background:#fef3c7;color:#92400e}
+.pill-cred{background:#fee2e2;color:#b91c1c}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.sb{background:#fff;padding:10px;border-radius:10px;border:1px solid var(--b);text-align:center}.sb span{font-size:12px;color:var(--m)}.sb b{font-size:17px;color:var(--p);display:block;margin-top:3px}
+.toast{position:fixed;bottom:calc(74px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:9px 16px;border-radius:20px;font-size:13px;z-index:60;display:none;white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis}
+.chkrow{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--t);margin-top:8px}
+.chkrow input{width:18px;height:18px;margin:0}
+.cbcard{border:1px solid var(--b);border-radius:10px;padding:10px;margin-bottom:8px;background:#f8fafc}
+#printArea{display:none}
+@media print{
+  body>*:not(#printArea){display:none!important}
+  #printArea{display:block!important;width:100%;max-width:58mm;margin:0 auto;font-family:monospace,system-ui,"Noto Sans Tamil",sans-serif;font-size:12px;color:#000}
+  #printArea h2,#printArea p{margin:2px 0;text-align:center}
+  #printArea table{width:100%;border-collapse:collapse;margin:6px 0}
+  #printArea th,#printArea td{padding:3px 0;border-bottom:1px dashed #999;font-size:11px}
+  #printArea .r{text-align:right}
+}
+</style>
+</head>
+<body>
+<header>
+  <div><h1 id="hdrShopName">ஆரா புத்தகங்கள் (Aara Books)</h1><small>Chrome Billing App • Non-GST</small></div>
+  <div class="row" style="gap:6px">
+    <button id="installBtn" class="btn bsm bw" style="display:none" onclick="installApp()">📲 Install</button>
+    <span class="badge" id="netStatus">Online</span>
+  </div>
+</header>
+
+<div class="wrap">
+  <div id="envWarn" class="card" style="display:none;background:#fef3c7;border-color:#f59e0b;font-size:12px;color:#92400e">
+    <div class="btw">
+      <span>⚠️ போன் File-ல் திறந்துள்ளீர்கள். நிரந்தர Save & Camera Scan-க்கு <b>https://</b> (Netlify / GitHub Pages) வழியாக Chrome-ல் திறக்கவும்.</span>
+      <button class="btn bsm bg" onclick="this.closest('#envWarn').style.display='none'">✕</button>
+    </div>
+  </div>
+
+  <section id="tab-bill" class="tab active">
+    <div id="editBanner" class="card" style="display:none;background:#fef3c7;border-color:#f59e0b;padding:10px 12px">
+      <div class="btw">
+        <strong style="font-size:13px;color:#92400e" id="editBannerTxt">✏️ பில் திருத்தம்</strong>
+        <button class="btn bsm bd" onclick="cancelEdit()">ரத்து</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="btw" style="margin-bottom:6px">
+        <strong style="font-size:13px;color:var(--p)">👤 வாடிக்கையாளர் (Customer)</strong>
+        <button class="btn bsm bg" onclick="clearCust()">✕</button>
+      </div>
+      <div class="row">
+        <input type="text" id="custName" placeholder="வாடிக்கையாளர் பெயர்" oninput="renderCustSug()"/>
+        <input type="tel" id="custPhone" placeholder="போன் / WhatsApp" oninput="renderCustSug()"/>
+      </div>
+      <div id="custSugBox" class="sres" style="display:none"></div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="margin-bottom:8px">
+        <button class="btn bp" style="flex:1.2" onclick="openScanner('bill')">📷 Barcode Scan</button>
+        <button class="btn bo" style="flex:1" onclick="openCustomItem()">➕ பொதுப் புத்தகம்</button>
+      </div>
+      <input type="text" id="billSearchInput" placeholder="புத்தகப் பெயர் / ISBN தேடுக..." oninput="renderBillSearch()"/>
+      <div id="billSearchResults" class="sres" style="display:none"></div>
+    </div>
+
+    <div class="card">
+      <div class="btw" style="margin-bottom:8px">
+        <strong>பில் பட்டியல் (<span id="cartCount">0</span>)</strong>
+        <button class="btn bsm bg" onclick="clearCart()">அழி</button>
+      </div>
+      <div id="cartList"><p style="color:var(--m);text-align:center;font-size:13px">புத்தகங்களை Scan செய்யவும் அல்லது தேடிச் சேர்க்கவும்</p></div>
+      <div id="billCalcArea" style="display:none;margin-top:10px;border-top:1px solid var(--b);padding-top:10px">
+        <div class="row">
+          <div style="flex:1"><label>தள்ளுபடி (Discount)</label><input type="number" id="discVal" value="0" min="0" inputmode="decimal" oninput="updateTotals()"/></div>
+          <div style="width:85px"><label>வகை</label><select id="discType" onchange="updateTotals()"><option value="rs">₹</option><option value="pct">%</option></select></div>
+        </div>
+        <label>கட்டண முறை (Payment)</label>
+        <select id="payMode" onchange="toggleUpi()">
+          <option value="UPI">UPI (QR Scan)</option>
+          <option value="Cash">ரொக்கம் (Cash)</option>
+          <option value="Credit">நிலுவை / கடன் (Unpaid)</option>
+        </select>
+        <div style="margin-top:10px">
+          <div class="sum"><span>கூட்டுத்தொகை</span><span id="lblSub">₹0.00</span></div>
+          <div class="sum"><span>தள்ளுபடி</span><span id="lblDisc">- ₹0.00</span></div>
+          <div class="sum gt"><span>மொத்தம்</span><span id="lblTot">₹0.00</span></div>
+        </div>
+        <div id="upiLiveCard" class="qrb">
+          <div style="font-size:12px;font-weight:700;color:var(--p);margin-bottom:4px">UPI QR — <span id="qrAmt">₹0</span></div>
+          <div id="upiQrPreview"></div>
+          <div style="font-size:11px;color:var(--m);margin-bottom:8px" id="upiIdTxt"></div>
+          <a id="upiPayBtn" class="btn bsm bo" href="#">💳 Open UPI App (GPay / PhonePe)</a>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <button id="btnSaveOnly" class="btn bo" style="flex:1" onclick="completeBill(false)">💾 Save Only</button>
+          <button id="btnSaveShare" class="btn ba" style="flex:1.4" onclick="completeBill(true)">📄 Save & PDF Share</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-books" class="tab">
+    <div class="card">
+      <button class="btn bp blk" style="margin-bottom:8px" onclick="openBookModal()">➕ புதிய புத்தகம் சேர்க்க</button>
+      <input type="text" id="invSearch" placeholder="புத்தகம் / ISBN தேடுக..." oninput="renderInv()"/>
+    </div>
+    <div id="invList"></div>
+  </section>
+
+  <section id="tab-customers" class="tab">
+    <div class="card">
+      <button class="btn bp blk" style="margin-bottom:8px" onclick="openCustModal()">➕ புதிய வாடிக்கையாளர் சேர்க்க</button>
+      <input type="text" id="custSearch" placeholder="பெயர் / போன் எண் தேடுக..." oninput="renderCusts()"/>
+    </div>
+    <div id="custListBox"></div>
+  </section>
+
+  <section id="tab-history" class="tab">
+    <div class="sg">
+      <div class="sb"><span>இன்றைய விற்பனை (<span id="stCnt">0</span>)</span><b id="stSales">₹0</b></div>
+      <div class="sb"><span>ரொக்கம் / UPI</span><b style="font-size:13px;line-height:1.4" id="stSplit">₹0 / ₹0</b></div>
+    </div>
+    <div id="stCreditBar" class="card" style="display:none;background:#fef2f2;border-color:#fecaca;padding:9px 12px;font-size:13px;color:#b91c1c;text-align:center;font-weight:700"></div>
+    <div class="card"><input type="text" id="histSearch" placeholder="Bill No, பெயர், போன், Credit தேடுக..." oninput="renderHist()"/></div>
+    <div id="histList"></div>
+  </section>
+
+  <section id="tab-settings" class="tab">
+    <div class="card">
+      <h3 style="margin-top:0">கடை விவரங்கள்</h3>
+      <label>கடைப் பெயர் (தமிழ்)</label><input id="setTa"/>
+      <label>Shop Name (English)</label><input id="setEn"/>
+      <label>முகவரி (Address)</label><input id="setAddr" placeholder="முகவரி"/>
+      <label>போன் எண் (Phone)</label><input type="tel" id="setPh" placeholder="9876543210"/>
+      <label>UPI ID</label><input id="setUpi"/>
+      <label>அடுத்த பில் எண்</label><input type="number" id="setBillNo" inputmode="numeric"/>
+      <button class="btn bp blk" style="margin-top:12px" onclick="saveSettings()">💾 சேமிக்கவும்</button>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0;margin-bottom:6px">Data Backup & Restore</h3>
+      <div id="lastBackupTxt" style="font-size:12px;color:var(--m);margin-bottom:10px">கடைசி Backup: இல்லை</div>
+      <div class="row" style="margin-bottom:8px">
+        <button class="btn ba" style="flex:1" onclick="shareBackup()">📤 Share Backup</button>
+        <button class="btn bo" style="flex:1" onclick="exportBackup()">⬇️ Download</button>
+      </div>
+      <label class="btn bg blk" style="margin:0;text-align:center">⬆️ Restore Backup (.json)<input type="file" accept=".json,application/json" style="display:none" onchange="importBackup(event)"/></label>
+    </div>
+    <div class="card" style="font-size:12px;color:var(--m)">
+      <strong>Chrome App குறிப்பு:</strong> இந்தக் கோப்பை <b>https://app.netlify.com/drop</b> அல்லது <b>GitHub Pages</b>-ல் Upload செய்து Chrome-ல் திறந்தால் <b>Install App</b> & <b>Offline Mode</b> கிடைக்கும்.
+    </div>
+  </section>
+</div>
+
+<nav class="bnav">
+  <button class="active" onclick="switchTab('bill',this)"><span>🧾</span>பில்</button>
+  <button onclick="switchTab('books',this)"><span>📚</span>புத்தகம்</button>
+  <button onclick="switchTab('customers',this)"><span>👥</span>கஸ்டமர்</button>
+  <button onclick="switchTab('history',this)"><span>📊</span>வரலாறு</button>
+  <button onclick="switchTab('settings',this)"><span>⚙️</span>செட்டிங்ஸ்</button>
+</nav>
+
+<div id="scannerModal" class="modal"><div class="mb">
+  <div class="btw" style="margin-bottom:8px">
+    <strong>📷 ISBN Barcode Scan</strong>
+    <div class="row" style="gap:6px">
+      <button id="torchBtn" class="btn bsm bw" style="display:none" onclick="toggleTorch()">🔦 Flash</button>
+      <button class="btn bsm bd" onclick="closeScanner()">மூடு</button>
+    </div>
+  </div>
+  <div id="reader"></div>
+  <label id="contScanWrap" class="chkrow"><input type="checkbox" id="contScanChk"/> தொடர் ஸ்கேன் (Continuous Scan)</label>
+  <div id="scHint" style="font-size:11px;color:var(--m);margin-top:4px">புத்தகத்தின் பார்கோடை பெட்டிக்குள் நேராகப் பிடிக்கவும்</div>
+  <div class="row" style="margin-top:8px"><input id="manIsbn" placeholder="அல்லது ISBN type செய்க" inputmode="numeric"/><button class="btn bp" onclick="subManIsbn()">OK</button></div>
+</div></div>
+
+<div id="bookModal" class="modal"><div class="mb">
+  <div class="btw"><strong id="bkTit">புதிய புத்தகம்</strong><button class="btn bsm bg" onclick="cm('bookModal')">✕</button></div>
+  <input type="hidden" id="editBkId"/>
+  <label>ISBN / Barcode</label><div class="row"><input id="bkIsbn" placeholder="978..."/><button class="btn bo" onclick="openScanner('bookForm')">📷</button></div>
+  <label>புத்தகப் பெயர் *</label><input id="bkName"/>
+  <div class="row">
+    <div style="flex:1"><label>விலை (₹) *</label><input type="number" id="bkPrice" inputmode="decimal"/></div>
+    <div style="flex:1"><label>Stock</label><input type="number" id="bkStock" value="10" inputmode="numeric"/></div>
+  </div>
+  <button class="btn ba blk" style="margin-top:12px" onclick="saveBook()">💾 சேமி</button>
+</div></div>
+
+<div id="custModal" class="modal"><div class="mb">
+  <div class="btw"><strong id="cmTit">புதிய வாடிக்கையாளர்</strong><button class="btn bsm bg" onclick="cm('custModal')">✕</button></div>
+  <input type="hidden" id="editCuId"/>
+  <label>பெயர் *</label><input id="cmName"/>
+  <label>போன் / WhatsApp எண் *</label><input type="tel" id="cmPhone"/>
+  <label>குறிப்பு / ஊர்</label><input id="cmNote"/>
+  <button class="btn ba blk" style="margin-top:12px" onclick="saveCustModal()">💾 சேமி</button>
+</div></div>
+
+<div id="custBillsModal" class="modal"><div class="mb">
+  <div class="btw" style="margin-bottom:6px">
+    <strong id="cbTitle" style="color:var(--p)">வாடிக்கையாளர் பில்கள்</strong>
+    <button class="btn bsm bg" onclick="cm('custBillsModal')">மூடு</button>
+  </div>
+  <div id="cbSummary" style="font-size:12px;color:var(--m);margin-bottom:10px"></div>
+  <div id="cbList" style="max-height:55dvh;overflow-y:auto"></div>
+  <button id="cbNewBillBtn" class="btn bp blk" style="margin-top:10px">➕ இவருக்கு புதிய பில் போட</button>
+</div></div>
+
+<div id="customItemModal" class="modal"><div class="mb">
+  <div class="btw"><strong>பொதுப் புத்தகம்</strong><button class="btn bsm bg" onclick="cm('customItemModal')">✕</button></div>
+  <label>புத்தகப் பெயர்</label><input id="ciName" value="புத்தகம்"/>
+  <label>விலை (₹)</label><input type="number" id="ciPrice" inputmode="decimal"/>
+  <button class="btn bp blk" style="margin-top:12px" onclick="addCustomItem()">சேர்</button>
+</div></div>
+
+<div id="editCartModal" class="modal"><div class="mb">
+  <div class="btw"><strong>புத்தக விவரம் திருத்த</strong><button class="btn bsm bg" onclick="cm('editCartModal')">✕</button></div>
+  <input type="hidden" id="ecIdx"/>
+  <label>புத்தகப் பெயர்</label><input id="ecName"/>
+  <div class="row">
+    <div style="flex:1"><label>விலை (₹)</label><input type="number" id="ecPrice" inputmode="decimal"/></div>
+    <div style="flex:1"><label>எண்ணிக்கை (Qty)</label><input type="number" id="ecQty" inputmode="numeric"/></div>
+  </div>
+  <button class="btn ba blk" style="margin-top:12px" onclick="saveCartEdit()">💾 மாற்றவும்</button>
+</div></div>
+
+<div id="billDoneModal" class="modal"><div class="mb">
+  <div class="btw" style="margin-bottom:6px"><strong style="color:var(--a)">✅ பில் சேமிக்கப்பட்டது!</strong><button class="btn bsm bg" onclick="cm('billDoneModal')">மூடு</button></div>
+  <div id="doneCustInfo" style="font-size:12px;color:var(--m);margin-bottom:8px"></div>
+  <img id="billPrevImg" style="width:100%;border:1px solid var(--b);border-radius:8px;margin-bottom:10px"/>
+  <div class="row" style="margin-bottom:8px">
+    <button class="btn ba" style="flex:1" onclick="sharePdf()">📤 WhatsApp Share</button>
+    <button class="btn bp" style="flex:1" onclick="dlPdf()">⬇️ Download</button>
+  </div>
+  <div class="row">
+    <button class="btn bo" style="flex:1" onclick="shareWaText()">💬 WhatsApp Text</button>
+    <button class="btn bg" style="flex:1" onclick="printBill()">🖨️ Print</button>
+    <button class="btn bw" onclick="curBill&&editBill(curBill.billNo)">✏️ Edit</button>
+  </div>
+</div></div>
+
+<div id="printArea"></div>
+<div id="pdfQrHidden" style="display:none"></div>
+<canvas id="pdfCanvas" style="display:none"></canvas>
+<div id="toast" class="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js"></script>
+<script>
+const memStore={};
+let storageOk=true;
+function lsGet(k){try{return localStorage.getItem(k);}catch(e){storageOk=false;return(k in memStore)?memStore[k]:null;}}
+function lsSet(k,v){memStore[k]=v;try{localStorage.setItem(k,v);}catch(e){storageOk=false;}}
+function lsJson(k,def){try{const r=lsGet(k);if(!r)return def;const p=JSON.parse(r);return p??def;}catch(e){return def;}}
+
+if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost' || location.hostname==='127.0.0.1')){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+
+let deferre
